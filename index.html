@@ -975,13 +975,33 @@
 </header>
 
 <!-- Listen to Shabab T3 -->
-<section class="listen" aria-label="Listen to Shabab T3" style="max-width:1100px;margin:28px auto 8px;padding:28px 22px 30px;border:4px solid #d21034;border-radius:18px;background:#0b0b0a;color:#fff;box-shadow:0 0 0 4px #007a3d, 0 18px 40px rgba(0,0,0,.45);text-align:center">
-<h2 style="margin:0 0 8px;font-size:clamp(28px,4vw,44px);line-height:1.1;font-weight:900;letter-spacing:.02em">🎵 Listen to Shabab T3</h2>
-<p style="margin:0 0 4px;font-size:clamp(18px,2.4vw,24px);font-weight:800">موال ترمسعيا (محمد كبها) شعر (سامر عصام، ابو جهاد)</p>
-<p style="margin:0 0 18px;font-size:16px;opacity:.92">Sung by Muhammad Kabha · Poetry by Samer Issam Abu Jihad · on SoundCloud</p>
-<iframe width="100%" height="400" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/2411855079&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe>
-<p style="margin:16px 0 0;font-size:15px"><a href="https://soundcloud.com/philly-ahmad/wnzxrvkjnlj6" style="color:#fff;font-weight:800">Listen on SoundCloud ↗</a></p>
-</section>
+<section class="listen" aria-label="موال ترمسعيا" style="max-width:1100px;margin:20px auto 8px;padding:8px 16px;border:2px solid #d21034;border-radius:999px;background:#0b0b0a;color:#fff;display:flex;align-items:center;gap:14px;">
+    <button id="sc-play" type="button" aria-label="Play موال ترمسعيا" style="flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:0;background:#ff5500;color:#fff;font-size:16px;line-height:1;cursor:pointer;">▶</button>
+    <span style="font-size:19px;font-weight:800;line-height:1.2;">موال ترمسعيا</span>
+    <iframe id="sc-widget" title="SoundCloud player for موال ترمسعيا" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/2411855079&color=%23ff5500&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false" style="position:absolute;left:-9999px;top:0;width:300px;height:166px;border:0;" tabindex="-1" aria-hidden="true"></iframe>
+  </section>
+  <script src="https://w.soundcloud.com/player/api.js"></script>
+  <script>
+    (function () {
+      var btn = document.getElementById('sc-play');
+      var widget = null;
+      var playing = false;
+      function getWidget() {
+        if (!widget && window.SC && window.SC.Widget) {
+          widget = window.SC.Widget(document.getElementById('sc-widget'));
+          widget.bind(window.SC.Widget.Events.PLAY, function () { playing = true; btn.textContent = '❚❚'; });
+          widget.bind(window.SC.Widget.Events.PAUSE, function () { playing = false; btn.textContent = '▶'; });
+          widget.bind(window.SC.Widget.Events.FINISH, function () { playing = false; btn.textContent = '▶'; });
+        }
+        return widget;
+      }
+      btn.addEventListener('click', function () {
+        var w = getWidget();
+        if (!w) { return; }
+        if (playing) { w.pause(); } else { w.play(); }
+      });
+    })();
+  </script>
 
 <main class="wrap">
 
@@ -1306,12 +1326,12 @@
       <div class="example-head">
         <p class="example-kicker">Example Showcase</p>
         <h3 class="example-title" id="performers-example-h">The <span>performers</span></h3>
-<p class="sample-note" style="margin:16px 0 4px;padding:16px 18px;border:3px solid #007a3d;border-radius:12px;background:#d21034;color:#fff;font-size:clamp(20px,3vw,28px);font-weight:900;line-height:1.35;text-align:center">And many, many more! The singers and dancers shown here are only a sample — many more are part of Shabab T3 and are not listed here.</p>
+<p class="sample-note" style="margin:16px 0 4px;padding:16px 18px;border:3px solid #007a3d;border-radius:12px;background:#d21034;color:#fff;font-size:clamp(20px,3vw,28px);font-weight:900;line-height:1.35;text-align:center">The singers and dancers listed here are a featured selection — Shabab T3 includes many more performers beyond those named on this page.</p>
         <p class="example-lede">The group's performances regularly and proudly feature leading vocalists alongside Turmusayya's own gifted dancers and musicians — gathered here together, as an example, in a single showcase.</p>
         <div class="example-stats" aria-label="Showcase at a glance">
           <span>Featured singers</span>
           <span>Featured dabka dancers</span>
-          <span>And many more</span>
+          <span>Many more performers</span>
         </div>
       </div>
 
@@ -1357,7 +1377,7 @@
         </ul>
       </div>
 
-      <p class="example-more"><span aria-hidden="true">·</span> and much, much more not mentioned <span aria-hidden="true">·</span></p>
+      <p class="example-more"><span aria-hidden="true">·</span> Many more performers are part of Shabab T3 beyond those named here <span aria-hidden="true">·</span></p>
     </article>
   </section>
 
@@ -1495,8 +1515,8 @@
       { t: 'Dabke styles', x: 'Al-Shamaliyya (fast, improvising lawweeh), Al-Sha‘rawiyya (heavy stomps), and Al-Karadiyya / Al-Tayyara (lively, open to all).', h: '#dabke', k: 'styles shamaliyya sharawiyya karadiyya tayyara lawweeh leader semicircle stomps' },
       { t: 'Basic 6-count footwork', x: 'Step left, cross right behind, step left, hop or kick right, step right, finish with a forceful left-foot stomp.', h: '#dabke', k: 'footwork steps 6 count step cross hop kick stomp how to dance' },
       { t: 'The sound & the performers', x: 'Live Levantine wedding bands: violin, tablah / darbuka, heavy percussion, and call-and-response singing.', h: '#music', k: 'music band violin tablah darbuka percussion singing wedding live instruments' },
-      { t: 'The singers — Bara Talahmeh, Hamodeh Alsalman & more', x: 'A sample of singers, each with his own band: Bara Talahmeh, Hamodeh Alsalman, Jamil Al-Ramouni, Muhammad Kabha, Muhannad Khalaf, Nizar Haddad and Salem Omran — and much, much more not mentioned.', h: '#music', k: 'bara talahmeh hamodeh alsalman jamil al-ramouni muhammad kabha muhannad khalaf nizar haddad salem omran singer vocalist band performers' },
-      { t: 'The Dabka dancers — Abdallah, Ahmad, Ayham & more', x: 'A sample of the Dabka dancers who regularly appear with Shabab T3: Abdallah, Ahmad, Ayham, Bahaa, Becker, Hamad, Hummer, Ihsan, Laith, Omar, Othman, Radi, Sami, Suleiman and Tuktuk — and much, much more not mentioned.', h: '#music', k: 'abdallah ahmad ayham bahaa becker hamad hummer ihsan laith omar othman radi sami suleiman tuktuk dabka dancer dabikah' },
+      { t: 'The singers — Bara Talahmeh, Hamodeh Alsalman & more', x: 'A sample of singers, each with his own band: Bara Talahmeh, Hamodeh Alsalman, Jamil Al-Ramouni, Muhammad Kabha, Muhannad Khalaf, Nizar Haddad and Salem Omran — Shabab T3 includes many more performers beyond those named on this page.', h: '#music', k: 'bara talahmeh hamodeh alsalman jamil al-ramouni muhammad kabha muhannad khalaf nizar haddad salem omran singer vocalist band performers' },
+      { t: 'The Dabka dancers — Abdallah, Ahmad, Ayham & more', x: 'A sample of the Dabka dancers who regularly appear with Shabab T3: Abdallah, Ahmad, Ayham, Bahaa, Becker, Hamad, Hummer, Ihsan, Laith, Omar, Othman, Radi, Sami, Suleiman and Tuktuk — Shabab T3 includes many more performers beyond those named on this page.', h: '#music', k: 'abdallah ahmad ayham bahaa becker hamad hummer ihsan laith omar othman radi sami suleiman tuktuk dabka dancer dabikah' },
       { t: 'Shabab T3 at a glance', x: 'A short index of the page: the name, the village, dabke, the performers, and where to follow.', h: '#facts', k: 'facts glance summary index badge keffiyeh emblem' },
       { t: 'Frequently asked questions', x: 'Short answers on the people of Turmusayya, the group’s dabke, following @SHABABT3, and the summer return.', h: '#faq', k: 'faq questions answers summer palestinian american' }
     ];
