@@ -978,7 +978,7 @@
 <section class="listen" aria-label="موال ترمسعيا" style="max-width:1100px;margin:20px auto 8px;padding:8px 16px;border:2px solid #d21034;border-radius:999px;background:#0b0b0a;color:#fff;display:flex;align-items:center;gap:14px;">
     <button id="sc-play" type="button" aria-label="Play موال ترمسعيا" style="flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:0;background:#ff5500;color:#fff;font-size:16px;line-height:1;cursor:pointer;">▶</button>
     <span style="font-size:19px;font-weight:800;line-height:1.2;">موال ترمسعيا</span>
-    <iframe id="sc-widget" title="SoundCloud player for موال ترمسعيا" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/2411855079&color=%23ff5500&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false" style="position:absolute;left:-9999px;top:0;width:300px;height:166px;border:0;" tabindex="-1" aria-hidden="true"></iframe>
+    <iframe id="sc-widget" allow="autoplay" title="SoundCloud player for موال ترمسعيا" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/2411855079&color=%23ff5500&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false" style="position:absolute;left:-9999px;top:0;width:300px;height:166px;border:0;" tabindex="-1" aria-hidden="true"></iframe>
   </section>
   <script src="https://w.soundcloud.com/player/api.js"></script>
   <script>
@@ -991,7 +991,7 @@
           widget = window.SC.Widget(document.getElementById('sc-widget'));
           widget.bind(window.SC.Widget.Events.PLAY, function () { playing = true; btn.textContent = '❚❚'; });
           widget.bind(window.SC.Widget.Events.PAUSE, function () { playing = false; btn.textContent = '▶'; });
-          widget.bind(window.SC.Widget.Events.FINISH, function () { playing = false; btn.textContent = '▶'; });
+          widget.bind(window.SC.Widget.Events.FINISH, function () { playing = true; btn.textContent = '❚❚'; widget.play(); });
         }
         return widget;
       }
