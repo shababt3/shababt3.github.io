@@ -931,6 +931,68 @@
     .example-names li span{ text-align:left; }
   }
 </style>
+<style id="new-sections">
+  /* Added December 2026: video gallery, history, community, photo gallery, language switcher. */
+  .lang-btn{border-color:rgba(255,255,255,.45)!important;color:#fff!important;background:rgba(255,255,255,.08)!important;}
+  .lang-btn:hover{border-color:var(--gold)!important;}
+  .video-band{background:radial-gradient(900px 460px at 100% 0%, rgba(185,151,91,.16), transparent 62%), radial-gradient(800px 420px at 0% 100%, rgba(31,92,54,.24), transparent 62%), var(--band); color:var(--band-ink); padding:56px 0 60px; margin-top:26px;}
+  .video-band .sec-head .kicker{color:var(--gold);}
+  .video-band .sec-head h2{color:var(--band-ink);}
+  .video-band .sec-head .lede{color:var(--band-soft);}
+  .video-band .sec-head .rule{background:linear-gradient(90deg, var(--red), var(--gold));}
+  .video-band a{color:#ffb3c0;}
+  .video-band a:hover{color:#fff;}
+  .video-feature{margin:0 0 34px;}
+  .video-feature iframe{width:100%; aspect-ratio:16/9; border:1px solid rgba(255,255,255,.16); border-radius:18px; display:block; background:#000;}
+  .video-feature figcaption, .video-card .v-cap{color:var(--band-soft); font-size:.95rem; line-height:1.6; margin-top:12px;}
+  .video-feature figcaption strong, .video-card h3{color:var(--band-ink); font-family:"Playfair Display",serif;}
+  .video-subhead{font-family:"Playfair Display",serif; font-size:1.35rem; color:var(--band-ink); margin:30px 0 14px;}
+  .video-grid{display:grid; gap:16px;}
+  .tiktok-grid{grid-template-columns:repeat(3,1fr);}
+  .yt-grid{grid-template-columns:repeat(2,1fr);}
+  .video-card{background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.13); border-radius:18px; padding:20px;}
+  .video-card iframe{width:100%; aspect-ratio:16/9; border:0; border-radius:12px; display:block; background:#000;}
+  .video-card h3{font-size:1.12rem; margin:14px 0 6px; line-height:1.4;}
+  .video-card p{margin:0 0 10px; color:var(--band-soft); font-size:.95rem; line-height:1.6;}
+  .video-card .v-views{font-size:.74rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin:0 0 8px;}
+  .video-card blockquote.tiktok-embed{margin:0 auto!important;}
+  .video-more{margin:28px 0 0; color:var(--band-soft);}
+  .timeline{list-style:none; margin:0; padding:0 0 0 26px; border-left:3px solid var(--line-strong); display:grid; gap:30px;}
+  .timeline li{position:relative;}
+  .timeline li::before{content:""; position:absolute; left:-34.5px; top:6px; width:14px; height:14px; border-radius:50%; background:var(--red); border:3px solid var(--bg); box-shadow:0 0 0 2px var(--red);}
+  .timeline li:nth-child(even)::before{background:var(--green); box-shadow:0 0 0 2px var(--green);}
+  .tl-date{font-family:"Playfair Display",serif; font-weight:700; font-size:1.05rem; color:var(--red); margin:0 0 4px;}
+  .timeline li:nth-child(even) .tl-date{color:var(--green);}
+  .timeline h3{font-family:"Playfair Display",serif; font-size:1.3rem; margin:0 0 6px;}
+  .timeline p{margin:0; color:var(--ink-soft); line-height:1.7;}
+  #story, #community, #photos{margin-top:56px;}
+  .chip-list{list-style:none; display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 26px; padding:0;}
+  .chip-list li{border:1px solid var(--line-strong); background:var(--bg-soft); border-radius:999px; padding:8px 16px; font-weight:600; font-size:.95rem;}
+  .community-sub{font-family:"Playfair Display",serif; font-size:1.22rem; margin:26px 0 4px;}
+  .community-close{margin:8px 0 0; font-size:1.05rem; line-height:1.7; color:var(--ink-soft);}
+  .photo-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:30px;}
+  .photo-grid figure, .photo-stills figure{margin:0;}
+  .photo-grid img, .photo-stills img{width:100%; height:100%; object-fit:cover; border-radius:18px; display:block;}
+  .photo-grid figure{aspect-ratio:3/2;}
+  .photo-grid figcaption, .photo-stills figcaption{color:var(--ink-soft); font-size:.92rem; line-height:1.55; margin-top:10px;}
+  .photo-subhead{font-family:"Playfair Display",serif; font-size:1.35rem; margin:0 0 14px;}
+  .photo-stills{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+  .photo-stills figure{aspect-ratio:16/10;}
+  .photo-stills figure a{display:block; height:100%;}
+  .photo-stills figure a img{transition:transform .25s ease;}
+  .photo-stills figure a:hover img{transform:scale(1.02);}
+  @media (max-width:900px){
+    .tiktok-grid{grid-template-columns:1fr;}
+    .yt-grid{grid-template-columns:1fr;}
+    .photo-grid{grid-template-columns:1fr;}
+    .photo-stills{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:520px){
+    .photo-stills{grid-template-columns:1fr;}
+  }
+  [dir="rtl"] .timeline{padding:0 26px 0 0; border-left:0; border-right:3px solid var(--line-strong);}
+  [dir="rtl"] .timeline li::before{left:auto; right:-34.5px;}
+</style>
 </head>
 <body>
 
@@ -953,6 +1015,7 @@
             <a class="hero-btn primary" href="https://www.tiktok.com/@SHABABT3" target="_blank" rel="noopener">TikTok <span class="hb-tag">Primary</span> <span class="hb-handle">@SHABABT3</span></a>
             <a class="hero-btn" href="https://www.youtube.com/@SHABABT3" target="_blank" rel="noopener">YouTube <span class="hb-handle">@SHABABT3</span></a>
             <a class="hero-btn" href="https://www.instagram.com/SHABABT3" target="_blank" rel="noopener">Instagram <span class="hb-handle">@SHABABT3</span></a>
+            <a class="hero-btn lang-btn" href="ar.html" lang="ar" hreflang="ar">العربية</a>
           </div>
           <form class="page-search" id="search" role="search">
             <label for="pageSearchInput">Search this page</label>
@@ -1003,6 +1066,59 @@
     })();
   </script>
 
+<!-- Video gallery -->
+<section class="video-band" id="videos" aria-labelledby="videos-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rule" aria-hidden="true"></div>
+      <p class="kicker">Performances &middot; TikTok &amp; YouTube</p>
+      <h2 id="videos-h">Video gallery</h2>
+      <p class="lede">Watch Shabab T3 perform &mdash; the group&rsquo;s own videos from TikTok, their primary stage, and from their YouTube channel, all under one handle, <span class="hb-handle">@SHABABT3</span>.</p>
+    </div>
+    <figure class="video-feature">
+      <iframe src="https://www.youtube.com/embed/-JqFqabaa4U" title="Turmusayya Aerial View 2026 &mdash; Shabab T3 on YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <figcaption><strong>Turmusayya Aerial View 2026</strong> &mdash; the village from above, on the group&rsquo;s YouTube channel. <a href="https://www.youtube.com/watch?v=-JqFqabaa4U" target="_blank" rel="noopener">Watch on YouTube &rarr;</a></figcaption>
+    </figure>
+    <h3 class="video-subhead">Pinned on TikTok</h3>
+    <div class="video-grid tiktok-grid">
+      <div class="video-card">
+        <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@shababt3/video/7556714422475951391" data-video-id="7556714422475951391" style="max-width:605px;min-width:325px;"><section><a target="_blank" title="@shababt3" href="https://www.tiktok.com/@shababt3?refer=embed">@shababt3</a></section></blockquote>
+        <p class="v-views">Pinned video &middot; 884.3K views</p>
+        <p>The group&rsquo;s most-watched performance on TikTok.</p>
+        <a href="https://www.tiktok.com/@shababt3/video/7556714422475951391" target="_blank" rel="noopener">Watch on TikTok &rarr;</a>
+      </div>
+      <div class="video-card">
+        <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@shababt3/video/7554965194909306142" data-video-id="7554965194909306142" style="max-width:605px;min-width:325px;"><section><a target="_blank" title="@shababt3" href="https://www.tiktok.com/@shababt3?refer=embed">@shababt3</a></section></blockquote>
+        <p class="v-views">Pinned video &middot; 580.1K views</p>
+        <p>A pinned performance from the group&rsquo;s TikTok stage.</p>
+        <a href="https://www.tiktok.com/@shababt3/video/7554965194909306142" target="_blank" rel="noopener">Watch on TikTok &rarr;</a>
+      </div>
+      <div class="video-card">
+        <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@shababt3/video/7548553256184646943" data-video-id="7548553256184646943" style="max-width:605px;min-width:325px;"><section><a target="_blank" title="@shababt3" href="https://www.tiktok.com/@shababt3?refer=embed">@shababt3</a></section></blockquote>
+        <p class="v-views">Pinned video &middot; 212.4K views</p>
+        <p>A pinned performance from the group&rsquo;s TikTok stage.</p>
+        <a href="https://www.tiktok.com/@shababt3/video/7548553256184646943" target="_blank" rel="noopener">Watch on TikTok &rarr;</a>
+      </div>
+    </div>
+    <h3 class="video-subhead">From YouTube</h3>
+    <div class="video-grid yt-grid">
+      <div class="video-card">
+        <iframe src="https://www.youtube.com/embed/lRMIDT2-OkI" title="Wedding of Salama Khrayoush in Chicago, part 3 &mdash; Muhannad Khalaf &mdash; Shabab T3 on YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <h3>Wedding in Chicago &mdash; Muhannad Khalaf</h3>
+        <p>Part 3 of the wedding of Salama Khrayoush in Chicago, with singer Muhannad Khalaf and the dabke line in full flow.</p>
+        <a href="https://www.youtube.com/watch?v=lRMIDT2-OkI" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+      </div>
+      <div class="video-card">
+        <iframe src="https://www.youtube.com/embed/xtVo9vJb_OY" title="Talab party in Chicago &mdash; Muhammad Al-Barghouthi &mdash; Shabab T3 on YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <h3>Talab party in Chicago</h3>
+        <p>The talab celebration of Najih Muhammad Najih Jabara in Chicago, with singer Muhammad Al-Barghouthi.</p>
+        <a href="https://www.youtube.com/watch?v=xtVo9vJb_OY" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+      </div>
+    </div>
+    <p class="video-more">More performances, under the same handle: <a href="https://www.tiktok.com/@shababt3" target="_blank" rel="noopener">TikTok @shababt3</a> &middot; <a href="https://www.youtube.com/@shababt3" target="_blank" rel="noopener">YouTube @shababt3</a></p>
+  </div>
+</section>
+<script async src="https://www.tiktok.com/embed.js"></script>
 <main class="wrap">
 
   <!-- The definition -->
@@ -1381,7 +1497,138 @@
     </article>
   </section>
 
-  <!-- At a glance -->
+  <!-- History & timeline -->
+<section id="story" aria-labelledby="story-h">
+  <div class="sec-head">
+    <div class="rule" aria-hidden="true"></div>
+    <p class="kicker">Our story</p>
+    <h2 id="story-h">History &amp; timeline</h2>
+    <p class="lede">From the group&rsquo;s first performances to this page &mdash; the story of Shabab T3 so far, told in the dates the group and this page have already shared.</p>
+  </div>
+  <ol class="timeline">
+    <li>
+      <p class="tl-date">August 29&ndash;30, 2025</p>
+      <h3>The first performances</h3>
+      <p>Shabab T3 perform dabke for the first time &mdash; the youth of Turmusayya taking the floor together, and the beginning of the group.</p>
+    </li>
+    <li>
+      <p class="tl-date">November 11, 2026</p>
+      <h3>A growing stage on TikTok</h3>
+      <p>By this date the group&rsquo;s TikTok page, @shababt3, has reached 12.5K followers and 386.7K likes &mdash; and the pinned performances have been watched 884.3K, 580.1K and 212.4K times.</p>
+    </li>
+    <li>
+      <p class="tl-date">November 26, 2026</p>
+      <h3>This page goes live</h3>
+      <p>shababt3.github.io opens &mdash; the group&rsquo;s home on the web, telling the meaning of T3, the story of Turmusayya, and the art of dabke.</p>
+    </li>
+    <li>
+      <p class="tl-date">December 1, 2026</p>
+      <h3>The music player joins the page</h3>
+      <p>The <span lang="ar" dir="rtl">موال ترمسعيا</span> player is added &mdash; the thin black music bar at the top of the page, looping the group&rsquo;s mawwal.</p>
+    </li>
+  </ol>
+</section>
+<!-- Community -->
+<section id="community" aria-labelledby="community-h">
+  <div class="sec-head">
+    <div class="rule green" aria-hidden="true"></div>
+    <p class="kicker">Community</p>
+    <h2 id="community-h">Turmusayya&rsquo;s people, around the world</h2>
+    <p class="lede">Shabab T3 dance for a village whose people live on more than one continent &mdash; and whose achievements carry the name of Turmusayya with them, wherever they are.</p>
+  </div>
+  <div class="diaspora-grid">
+    <article class="diaspora-card">
+      <span class="big-num">~15,000</span>
+      <h3>People of Turmusayya, worldwide</h3>
+      <p>Roughly 15,000 people of Turmusayya live around the world &mdash; in the village, across the United States, and beyond.</p>
+    </article>
+    <article class="diaspora-card">
+      <span class="big-num">70&ndash;80%</span>
+      <h3>Hold U.S. citizenship or residency</h3>
+      <p>Roughly 70% to 80% of Turmusayya&rsquo;s residents hold U.S. citizenship or permanent residency &mdash; one of the highest concentrations of Palestinian-Americans in the West Bank.</p>
+    </article>
+    <article class="diaspora-card">
+      <span class="big-num">2,000 &rarr; 4,000</span>
+      <h3>The summer return</h3>
+      <p>Roughly 2,000 people keep the town&rsquo;s heart beating year-round. In summer, when families return from abroad, the population swells, beautifully, to roughly 4,000.</p>
+    </article>
+  </div>
+  <h3 class="community-sub">Where the community lives</h3>
+  <ul class="chip-list">
+    <li>Chicago</li>
+    <li>New York</li>
+    <li>Paterson, NJ</li>
+    <li>Spain</li>
+    <li>Brazil</li>
+    <li>Panama</li>
+    <li>Cuba</li>
+  </ul>
+  <h3 class="community-sub">What the community is known for</h3>
+  <p>A community distinguished, with grace, by ambition, achievement, and entrepreneurial spirit &mdash; at home in the village and across the diaspora.</p>
+  <ul class="chip-list">
+    <li>Entrepreneurship</li>
+    <li>Business</li>
+    <li>Medicine</li>
+    <li>Law</li>
+    <li>Technology</li>
+    <li>Finance</li>
+    <li>Agriculture</li>
+    <li>Farming</li>
+    <li>Local business</li>
+  </ul>
+  <p class="community-close">One village, one people &mdash; distinguished by ambition and achievement, at home and abroad, bound always by the heritage Shabab T3 carry onto the floor.</p>
+</section>
+<!-- Photo gallery -->
+<section id="photos" aria-labelledby="photos-h">
+  <div class="sec-head">
+    <div class="rule" aria-hidden="true"></div>
+    <p class="kicker">Photo gallery</p>
+    <h2 id="photos-h">Photo gallery</h2>
+    <p class="lede">Moments from the performances &mdash; photographs from the group, and stills taken from the group&rsquo;s own TikTok and YouTube videos.</p>
+  </div>
+  <div class="photo-grid">
+    <figure>
+      <img src="images/performance-1.webp" alt="Shabab T3 dancers in a dabke line at a wedding celebration, the leader in a light suit at the head of the line on a wooden dance floor" loading="lazy" width="1920" height="1280">
+      <figcaption>The dabke line, led by the lawweeh, at a wedding celebration &mdash; the dancers hold hands as the line moves across the floor.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/performance-2.webp" alt="Shabab T3 dancers in a dabke line at a wedding reception, the leader in a black suit raising a white handkerchief" loading="lazy" width="1920" height="1280">
+      <figcaption>The lawweeh leads with the handkerchief raised, the line following shoulder to shoulder across the dance floor.</figcaption>
+    </figure>
+  </div>
+  <h3 class="photo-subhead">Stills from the group&rsquo;s videos</h3>
+  <div class="photo-stills">
+    <figure>
+      <a href="https://www.tiktok.com/@shababt3/video/7556714422475951391" target="_blank" rel="noopener"><img src="images/tt-7556714422475951391.jpg" alt="Still from a pinned Shabab T3 performance on TikTok, watched 884.3K times" loading="lazy"></a>
+      <figcaption>Pinned on TikTok &mdash; 884.3K views</figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.tiktok.com/@shababt3/video/7554965194909306142" target="_blank" rel="noopener"><img src="images/tt-7554965194909306142.jpg" alt="Still from a pinned Shabab T3 performance on TikTok, watched 580.1K times" loading="lazy"></a>
+      <figcaption>Pinned on TikTok &mdash; 580.1K views</figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.tiktok.com/@shababt3/video/7548553256184646943" target="_blank" rel="noopener"><img src="images/tt-7548553256184646943.jpg" alt="Still from a pinned Shabab T3 performance on TikTok, watched 212.4K times" loading="lazy"></a>
+      <figcaption>Pinned on TikTok &mdash; 212.4K views</figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.youtube.com/watch?v=-JqFqabaa4U" target="_blank" rel="noopener"><img src="images/yt--JqFqabaa4U.jpg" alt="Still from Turmusayya Aerial View 2026 on YouTube" loading="lazy"></a>
+      <figcaption>Turmusayya Aerial View 2026 &mdash; YouTube</figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.youtube.com/watch?v=lRMIDT2-OkI" target="_blank" rel="noopener"><img src="images/yt-lRMIDT2-OkI.jpg" alt="Still from the wedding of Salama Khrayoush in Chicago, part 3, on YouTube" loading="lazy"></a>
+      <figcaption>Wedding in Chicago, part 3 &mdash; YouTube</figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.youtube.com/watch?v=xtVo9vJb_OY" target="_blank" rel="noopener"><img src="images/yt-xtVo9vJb_OY.jpg" alt="Still from the talab party in Chicago on YouTube" loading="lazy"></a>
+      <figcaption>Talab party in Chicago &mdash; YouTube</figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.youtube.com/watch?v=kya6iavbk90" target="_blank" rel="noopener"><img src="images/yt-kya6iavbk90.jpg" alt="Still from the wedding of Salama Khrayoush in Chicago, part 2, on YouTube" loading="lazy"></a>
+      <figcaption>Wedding in Chicago, part 2 &mdash; YouTube</figcaption>
+    </figure>
+  </div>
+</section>
+<!-- At a glance -->
   <section id="facts" aria-labelledby="facts-h">
     <div class="sec-head">
       <div class="rule green" aria-hidden="true"></div>
@@ -1410,6 +1657,10 @@
       </div>
       <div class="fact">
         <dt>Questions</dt>
+            <div class="fact"><dt>Video gallery</dt><dd><a href="#videos">Performances on TikTok and YouTube — the pinned clips and the latest videos</a></dd></div>
+            <div class="fact"><dt>Our story</dt><dd><a href="#story">The first performances, the page going live, and the music player</a></dd></div>
+            <div class="fact"><dt>Community</dt><dd><a href="#community">Turmusayya’s people around the world — and what they are known for</a></dd></div>
+            <div class="fact"><dt>Photo gallery</dt><dd><a href="#photos">Photographs from the group and stills from their TikTok and YouTube videos</a></dd></div>
         <dd><a href="#faq">Short answers on the people, the dance, and the summer return</a></dd>
       </div>
     </dl>
@@ -1519,6 +1770,11 @@
       { t: 'The Dabka dancers — Abdallah, Ahmad, Ayham & more', x: 'A sample of the Dabka dancers who regularly appear with Shabab T3: Abdallah, Ahmad, Ayham, Bahaa, Becker, Hamad, Hummer, Ihsan, Laith, Omar, Othman, Radi, Sami, Suleiman and Tuktuk — Shabab T3 includes many more performers beyond those named on this page.', h: '#music', k: 'abdallah ahmad ayham bahaa becker hamad hummer ihsan laith omar othman radi sami suleiman tuktuk dabka dancer dabikah' },
       { t: 'Shabab T3 at a glance', x: 'A short index of the page: the name, the village, dabke, the performers, and where to follow.', h: '#facts', k: 'facts glance summary index badge keffiyeh emblem' },
       { t: 'Frequently asked questions', x: 'Short answers on the people of Turmusayya, the group’s dabke, following @SHABABT3, and the summer return.', h: '#faq', k: 'faq questions answers summer palestinian american' }
+    { t: 'Video gallery', x: 'Performances on TikTok and YouTube: the pinned TikTok clips with 884.3K, 580.1K and 212.4K views, the aerial view of Turmusayya, and wedding performances in Chicago.', h: '#videos', k: 'video gallery performances tiktok youtube pinned views aerial wedding chicago' },
+    { t: 'History & timeline', x: 'How Shabab T3 began: the first performances on August 29-30, 2025, the page going live on November 26, 2026, and the music player added on December 1, 2026.', h: '#story', k: 'history timeline first performances 2025 2026 page live music player' },
+    { t: 'Community', x: 'Roughly 15,000 people of Turmusayya worldwide; 70-80% hold U.S. citizenship or residency; hubs in Chicago, New York, Paterson, Spain, Brazil, Panama and Cuba.', h: '#community', k: 'community diaspora chicago new york paterson spain brazil panama cuba 15000' },
+    { t: 'Photo gallery', x: 'Photographs from the group and stills from the group\u2019s own TikTok and YouTube videos.', h: '#photos', k: 'photo gallery photographs pictures stills' },
+    { t: 'Arabic version', x: 'Read the whole site in Arabic: use the Arabic button in the header to open the Arabic version.', h: '#meaning', k: 'arabic translation language' },
     ];
 
     function norm(s) { return (s || '').toLowerCase(); }
