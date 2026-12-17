@@ -1049,19 +1049,27 @@
       var btn = document.getElementById('sc-play');
       var widget = null;
       var playing = false;
+      var ready = false;
+      var wantPlay = false;
       function getWidget() {
         if (!widget && window.SC && window.SC.Widget) {
           widget = window.SC.Widget(document.getElementById('sc-widget'));
-          widget.bind(window.SC.Widget.Events.PLAY, function () { playing = true; btn.textContent = '❚❚'; });
+          widget.bind(window.SC.Widget.Events.READY, function () {
+            ready = true;
+            if (wantPlay && !playing) { widget.play(); }
+          });
+          widget.bind(window.SC.Widget.Events.PLAY, function () { playing = true; wantPlay = false; btn.textContent = '❚❚'; });
           widget.bind(window.SC.Widget.Events.PAUSE, function () { playing = false; btn.textContent = '▶'; });
           widget.bind(window.SC.Widget.Events.FINISH, function () { playing = true; btn.textContent = '❚❚'; widget.play(); });
         }
         return widget;
       }
+      getWidget();
       btn.addEventListener('click', function () {
         var w = getWidget();
         if (!w) { return; }
-        if (playing) { w.pause(); } else { w.play(); }
+        if (playing) { wantPlay = false; w.pause(); }
+        else { wantPlay = true; btn.textContent = '❚❚'; w.play(); if (!ready) { setTimeout(function () { if (wantPlay && !playing) { w.play(); } }, 600); } }
       });
     })();
   </script>
