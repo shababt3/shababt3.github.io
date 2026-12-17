@@ -1042,15 +1042,21 @@
     <button id="sc-play" type="button" aria-label="Play موال ترمسعيا" style="flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:0;background:#ff5500;color:#fff;font-size:16px;line-height:1;cursor:pointer;">▶</button>
     <span style="font-size:19px;font-weight:800;line-height:1.2;">موال ترمسعيا</span>
     </section>
-  <audio id="mawwal-audio" src="mawwal-turmusayya.mp3" loop preload="auto"></audio>
+  <audio id="mawwal-audio" src="mawwal-turmusayya.mp3" loop preload="auto" playsinline></audio>
   <script>
     (function () {
       var btn = document.getElementById('sc-play');
       var audio = document.getElementById('mawwal-audio');
-      btn.addEventListener('click', function () {
-        if (audio.paused) { audio.play(); btn.textContent = '❚❚'; }
+      var lastToggle = 0;
+      function toggle() {
+        var now = Date.now();
+        if (now - lastToggle < 500) { return; }
+        lastToggle = now;
+        if (audio.paused) { var p = audio.play(); if (p && p.catch) { p.catch(function () {}); } btn.textContent = '❚❚'; }
         else { audio.pause(); btn.textContent = '▶'; }
-      });
+      }
+      btn.addEventListener('pointerdown', function (e) { e.preventDefault(); toggle(); });
+      btn.addEventListener('click', function (e) { e.preventDefault(); toggle(); });
       audio.addEventListener('pause', function () { btn.textContent = '▶'; });
       audio.addEventListener('play', function () { btn.textContent = '❚❚'; });
     })();
